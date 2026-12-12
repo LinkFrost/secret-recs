@@ -30,7 +30,7 @@ export default {
 
 ### ESLint: `eslint.config.mjs`
 
-These are the same rules as pvd-code-coffee's `.eslintrc.cjs`, written in ESLint 9 flat-config format: current Next.js versions use `eslint .` instead of `next lint`. The rule set is the contract. If plugin wiring needs small adjustments at setup (e.g. a duplicate `@typescript-eslint` plugin registration), change the wiring, not the rules.
+These are the same rules as pvd-code-coffee's `.eslintrc.cjs`, written in ESLint flat-config format: current Next.js versions use `eslint .` instead of `next lint`. The rule set is the contract. The file below is what the repo actually uses.
 
 ```js
 import { defineConfig, globalIgnores } from "eslint/config";
@@ -73,7 +73,16 @@ export default defineConfig([
       ],
     },
   },
-  globalIgnores([".next/**", "drizzle/**", "next-env.d.ts"]),
+  {
+    files: ["**/*.{js,mjs,cjs}"],
+    extends: [tseslint.configs.disableTypeChecked],
+  },
+  globalIgnores([
+    ".next/**",
+    "drizzle/**",
+    "next-env.d.ts",
+    "src/components/ui/**",
+  ]),
 ]);
 ```
 
@@ -192,7 +201,7 @@ src/
 │   └── types.d.ts                global/ambient types only
 ├── styles/globals.css
 ├── env.js
-└── proxy.ts                      Clerk middleware (named middleware.ts on Next ≤15)
+└── proxy.ts                      Clerk middleware (called middleware.ts before Next 16)
 ```
 
 ### Rules
@@ -424,6 +433,15 @@ export const EditBioDialog = ({ bio }: { bio: string | null }) => {
 - **Images** use `next/image`, with remote hosts listed in `images.remotePatterns`.
 - **Links** use `next/link`. External links get `target="_blank" rel="noopener noreferrer"`.
 
+### Next.js 16 and Clerk 7 notes
+
+This repo uses versions newer than most examples online. Check `node_modules/next/dist/docs/` before relying on memory.
+
+- **Cache Components is off.** `next.config.ts` leaves `cacheComponents` and `partialPrefetching` unset on purpose: every page here depends on the signed-in user, so everything is dynamic. Don't reintroduce `"use cache"` without revisiting this.
+- **Typed route props:** pages use the global `PageProps<"/events/[eventId]">` and layouts use `LayoutProps<"/">`. Run `pnpm exec next typegen` (with `SKIP_ENV_VALIDATION=1` if no `.env` exists) to regenerate them.
+- **Clerk 7:** `<SignedIn>` and `<SignedOut>` no longer exist. Use `<Show when="signed-in">`, or check `getCurrentUser()` in a Server Component. The Clerk webhook secret env var is `CLERK_WEBHOOK_SIGNING_SECRET`.
+- **`revalidateTag` needs a second argument** in Next 16. This repo only uses `revalidatePath`.
+
 ### Forms & mutations
 
 - **Forms** use shadcn `Field` components with `react-hook-form` and `zodResolver(schema)`. The schema is imported from `~/utils/<feature>Utils.ts`.
@@ -478,7 +496,9 @@ export const EditBioDialog = ({ bio }: { bio: string | null }) => {
 
 - **Order within an action:** authenticate (`getOrCreateCurrentUser()`), parse input with Zod, check authorization and phase, mutate, revalidate, return.
 - **Guards:** use `require*` helpers for host, membership and phase checks, so actions read top to bottom with no nesting.
-- **Errors:** throw `Error`s with user-facing messages ("Only the host can draw names."). Internal details are logged with `console.error`, never returned to the client.
+- **Errors:** wrap the body in `runAction` (`~/server/actionUtils`) and return an `ActionResult` (`{ ok: true, data } | { ok: false, error }`). Expected failures throw `UserError("Only the host can draw names.")`, which `runAction` turns into `{ ok: false, error }`. This is not optional: Next strips the message from any error thrown out of a server action in production. Anything that isn't a `UserError` is logged with `console.error` and returned as a generic message. Clients check `result.ok` and show `result.error` in a toast.
+- **Keep `"use server"` files thin.** Auth, input parsing, emails and revalidation live in the action. Transactions and business rules live in plain server modules the action calls (e.g. `server/draw/runDraw.ts`), so they can be run without a request context.
+- **Locking:** actions that change membership, recs or reviews run inside `withEventLock(eventId, "share", …)`. The draw uses `"update"`. This is what stops a submission or review from interleaving with a draw.
 - **Secret fields** (`recommendations.userId`, `assignments.assignedUserId`) are never returned to the client unless a `visibility.ts` check allows it.
 
 ### Route handlers

@@ -35,7 +35,7 @@ UI plan and theme: see [`ui-plan.md`](./ui-plan.md).
 ```
 
 - **open**: the host can invite users. Anyone can join by invite code. Invitees can accept or decline. Accepted members can submit or edit their rec, and can leave.
-- **drawn**: membership and recs are locked. Assignees post reviews. The host can re-draw only while **zero** reviews exist for the event.
+- **drawn**: membership and recs are locked. Assignees post reviews. The host can re-draw only while **zero** reviews exist for the event and the recommenders haven't been revealed.
 - **completed**: archive state. Membership and recs stay locked, but assignees can **still post or edit reviews**, so late finishers aren't shut out.
 - **Reveal-all** is a separate timestamp (`events.recommenders_revealed_at`), not a status. The host can trigger it while the event is `drawn` or `completed`. It also unlocks reading everyone's reviews (§6).
 
@@ -377,7 +377,7 @@ All membership changes require event `status = 'open'`.
 2. Event `status = 'open'` (first draw) or `status = 'drawn'` (re-draw).
 3. Let **P** be the members with `status = 'accepted'`. Require **|P| ≥ 3**.
 4. **Every** member of P has a recommendation, and no recs exist from users outside P.
-5. Re-draw only: **zero** reviews exist for this event's assignments.
+5. Re-draw only: **zero** reviews exist for this event's assignments, and `recommenders_revealed_at` is still null. Once everyone has been revealed, a re-draw would contradict what people have already seen.
 
 ### Pending invites: host confirmation step
 
@@ -445,6 +445,8 @@ export const buildAssignments = (entries: readonly Entry[]) => {
 ```
 
 ### Transaction steps (`drawNames({ eventId, acknowledgedPendingIds })` server action)
+
+Implemented as `runDraw` in `src/server/draw/runDraw.ts` (the transaction) and `drawNames` in `src/server/draw/actions.ts` (auth, emails, revalidation).
 
 ```
 1.  auth → getOrCreateCurrentUser()

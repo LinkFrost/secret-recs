@@ -26,7 +26,7 @@ UI reference for implementation. It covers routes, page layouts, components, the
 | `/u/[username]` | Profile | Signed in |
 
 - **Sign-in and sign-up:** Clerk modals opened from the header (`SignInButton mode="modal"`), so there are no dedicated routes. Restyle Clerk's UI with `@clerk/themes`'s shadcn theme plus our CSS variables so it matches.
-- **Clerk middleware:** protects everything except `/` and `/join/[inviteCode]`.
+- **Access control:** `src/proxy.ts` only runs Clerk's middleware so `auth()` works. Protection lives where data is read: pages call `requirePageUser()` (signed-out visitors are sent to `/`, which has the sign-in button), and route handlers and server actions check the user themselves. Sign-in buttons use `SignInTrigger`, which tells the user when Clerk isn't ready instead of doing nothing.
 - **Pending invites** have no page of their own. They appear on the landing page (§4.2).
 
 ---
