@@ -25,7 +25,7 @@ UI reference for implementation. It covers routes, page layouts, components, the
 | `/events/[eventId]/manage` | Manage event: details, participants, phase | Host only |
 | `/u/[username]` | Profile | Signed in |
 
-- **Sign-in and sign-up:** Clerk modals opened from the header (`SignInButton mode="modal"`), so there are no dedicated routes. Restyle Clerk's UI with `@clerk/themes`'s shadcn theme plus our CSS variables so it matches.
+- **Sign-in and sign-up:** in-app pages at `/sign-in/[[...sign-in]]` and `/sign-up/[[...sign-up]]` that render Clerk's `<SignIn />` and `<SignUp />` (path routing), styled with `@clerk/themes`'s shadcn theme plus our CSS variables. They are in-app, not a modal or Clerk's hosted Account Portal, so Google returns to `/sign-in/sso-callback` on our own domain. That is required on `*.vercel.app`, where the portal's `accounts.` subdomain can't exist. `SignInTrigger` sends people there with a `redirect_url`.
 - **Access control:** `src/proxy.ts` only runs Clerk's middleware so `auth()` works. Protection lives where data is read: pages call `requirePageUser()` (signed-out visitors are sent to `/`, which has the sign-in button), and route handlers and server actions check the user themselves. Sign-in buttons use `SignInTrigger`, which tells the user when Clerk isn't ready instead of doing nothing.
 - **Pending invites** have no page of their own. They appear on the landing page (§4.2).
 
@@ -256,7 +256,7 @@ A set of seasonal decorations that sit on top of the normal UI and can be switch
 ### Header
 - `sticky top-0 z-40 border-b bg-background/80 backdrop-blur`, about 64px tall.
 - **Left:** logo, a lucide `Gift` in `text-festive` + "Secret Recs" in `font-display`, linking to `/`.
-- **Right, signed out:** mode toggle + `Button` "Sign in", which opens the Clerk modal. Sign-up uses the same Google flow, so one button is enough.
+- **Right, signed out:** mode toggle + `Button` "Sign in", which goes to `/sign-in`. Sign-up uses the same Google flow, so one button is enough.
 - **Right, signed in:**
   - `Button` "Create event" (lucide `Plus`). Below `sm` it becomes an icon-only button with an `aria-label`.
   - Mode toggle.
@@ -295,7 +295,7 @@ A set of seasonal decorations that sit on top of the normal UI and can be switch
 ```
 
 - **Hero:** centered with a subtle festive background, e.g. a soft radial gradient from `festive/10` and `primary/10`. Optionally add a faint CSS or SVG snowflake pattern at low opacity.
-- **"Create an event":** opens the Clerk sign-in modal, then redirects to `/events/new`.
+- **"Create an event":** goes to `/sign-in?redirect_url=/events/new`, then returns to `/events/new`.
 - **How-it-works cards:** `grid gap-4 md:grid-cols-3`.
 
 ### 4.2 Signed in
@@ -553,7 +553,7 @@ A `Card` per phase action. Disabled actions explain why with a `Tooltip` or inli
 ## 10. Join page `/join/[inviteCode]`
 
 - **Layout:** a centered `Card` with the event title, host avatar and name, participant count, status badge, and description (truncated).
-- **Signed out:** "Sign in to join" opens the Clerk modal and returns here afterward.
+- **Signed out:** "Sign in to join" goes to `/sign-in` and returns here afterward.
 - **Signed in, not a member, event `open`:** "Join event" → joins, then redirects to the event page.
 - **Already a member:** redirect straight to the event.
 - **Event no longer `open`:** `Empty` state: "This event has already drawn names."

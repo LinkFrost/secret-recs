@@ -63,4 +63,5 @@ Production checklist:
 - Use your Clerk **production** instance keys (`pk_live_`, `sk_live_`) in Vercel, and set `NEXT_PUBLIC_APP_URL` to the deployed URL.
 - Production Clerk instances need your own Google OAuth credentials (Clerk dashboard → Social connections → Google).
 - Create a separate webhook endpoint in the production Clerk instance pointing at `<deployed url>/api/webhooks/clerk`, with its own `CLERK_WEBHOOK_SIGNING_SECRET`.
+- Sign-in lives in the app at `/sign-in` and `/sign-up` (not Clerk's hosted Account Portal), because a `*.vercel.app` domain can't have the `accounts.` DNS record the portal needs. In the Clerk dashboard, under Paths, set the sign-in and sign-up pages to the application domain (`/sign-in`, `/sign-up`).
 - On a `*.vercel.app` URL, Clerk automatically routes its traffic through `/__clerk` on your own domain. That path must stay in the `matcher` in `src/proxy.ts`, or Clerk's scripts return 404 and sign-in does nothing.

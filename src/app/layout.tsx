@@ -62,6 +62,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
       <body className="flex min-h-dvh flex-col font-sans">
         <ClerkProvider
+          signInUrl="/sign-in"
+          signUpUrl="/sign-up"
+          signInFallbackRedirectUrl="/"
+          signUpFallbackRedirectUrl="/"
           appearance={{
             theme: shadcn,
             variables: { colorModalBackdrop: "rgba(0, 0, 0, 0.5)" },
