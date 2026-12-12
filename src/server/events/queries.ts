@@ -19,6 +19,8 @@ import { listEventMembers } from "~/server/members/queries";
 const MEMBER_AVATARS = 5;
 
 export const listMyEvents = async (userId: string) => {
+  const hostUser = alias(users, "host_user");
+
   const rows = await db
     .select({
       id: events.id,
@@ -27,9 +29,11 @@ export const listMyEvents = async (userId: string) => {
       recommendersRevealedAt: events.recommendersRevealedAt,
       submissionDeadline: events.submissionDeadline,
       role: participantMembers.role,
+      host: pickUserFields(hostUser),
     })
     .from(participantMembers)
     .innerJoin(events, eq(events.id, participantMembers.eventId))
+    .innerJoin(hostUser, eq(hostUser.id, events.createdById))
     .where(
       and(
         eq(participantMembers.userId, userId),

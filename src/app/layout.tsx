@@ -1,13 +1,20 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import { shadcn } from "@clerk/themes";
 import { type Metadata } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import {
+  Fraunces,
+  Geist,
+  Geist_Mono,
+  Mountains_of_Christmas,
+} from "next/font/google";
 
+import { Snowfall } from "~/components/festive/Snowfall";
 import { Footer } from "~/components/layout/Footer";
 import { Header } from "~/components/layout/Header";
 import { ThemeProvider } from "~/components/layout/ThemeProvider";
 import { Toaster } from "~/components/ui/sonner";
 import { TooltipProvider } from "~/components/ui/tooltip";
+import { env } from "~/env";
 import "~/styles/globals.css";
 
 const geistSans = Geist({
@@ -25,6 +32,14 @@ const fraunces = Fraunces({
   subsets: ["latin"],
 });
 
+const mountains = Mountains_of_Christmas({
+  variable: "--font-mountains",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
+
+const festiveScript = `try{if(localStorage.getItem("festive")==="off")document.documentElement.dataset.festive="off"}catch(e){}`;
+
 export const metadata: Metadata = {
   title: { default: "Secret Recs", template: "%s | Secret Recs" },
   description:
@@ -35,9 +50,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${mountains.variable}`}
+      data-festive={env.NEXT_PUBLIC_FESTIVE}
       suppressHydrationWarning
     >
+      <head>
+        {env.NEXT_PUBLIC_FESTIVE === "on" && (
+          <script dangerouslySetInnerHTML={{ __html: festiveScript }} />
+        )}
+      </head>
+
       <body className="flex min-h-dvh flex-col font-sans">
         <ClerkProvider
           appearance={{
@@ -54,6 +76,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </main>
 
               <Footer />
+
+              {env.NEXT_PUBLIC_FESTIVE === "on" && <Snowfall />}
 
               <Toaster />
             </TooltipProvider>

@@ -23,6 +23,7 @@ Fill in `.env`:
 |---|---|
 | `DATABASE_URL` | Neon dashboard, pooled connection string |
 | `NEXT_PUBLIC_APP_URL` | `http://localhost:3000` locally, your domain in production |
+| `NEXT_PUBLIC_FESTIVE` | `on` (default) or `off`. Turns the festive decorations (lights, snow, confetti, unwrap) on or off site-wide. |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | Clerk dashboard. Enable **Google** as the only social connection. |
 | `CLERK_WEBHOOK_SIGNING_SECRET` | Clerk dashboard → Webhooks. Endpoint `<app url>/api/webhooks/clerk`, events `user.created`, `user.updated`, `user.deleted` |
 | `TMDB_API_READ_TOKEN` | themoviedb.org API settings (movies and shows) |

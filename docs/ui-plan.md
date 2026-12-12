@@ -33,7 +33,7 @@ UI reference for implementation. It covers routes, page layouts, components, the
 
 ## 2. Theme
 
-The palette is a holiday one: **evergreen** primary, **cranberry** festive accent, **gold** for stars and highlights, and a **warm cream** background. Dark mode uses a deep pine-night palette. Everything is defined as shadcn CSS variables, so every shadcn component picks it up without overrides.
+The palette is a holiday one: **evergreen** primary, **cranberry** festive accent, **gold** for stars and highlights, and a **warm cream** background. The colors are deliberately saturated (vivid evergreen, crimson cranberry, bright gold) rather than muted or pastel. Dark mode uses a deep pine-night palette with glowing greens and pinks. Everything is defined as shadcn CSS variables, so every shadcn component picks it up without overrides.
 
 ### Palette
 
@@ -41,13 +41,13 @@ The palette is a holiday one: **evergreen** primary, **cranberry** festive accen
 |---|---|---|---|
 | `background` | Page | warm cream | pine night |
 | `primary` | Main buttons, links, active tab | evergreen | bright evergreen |
-| `festive` *(custom)* | Holiday accent: "Drawn" status, highlights, decorative touches | cranberry | bright cranberry |
+| `festive` *(custom)* | Holiday accent: "Drawn" status, highlights, decorative touches | crimson cranberry | bright raspberry |
 | `gold` *(custom)* | Star ratings, "Revealed" status, celebration moments | gold | gold |
-| `secondary` | Secondary buttons, "Open" status | pale pine | dark pine |
-| `accent` | Hover backgrounds (shadcn uses this for menus and ghost buttons) | soft cranberry tint | muted cranberry |
+| `secondary` | Secondary buttons, "Open" status | mint | deep pine |
+| `accent` | Hover backgrounds (shadcn uses this for menus and ghost buttons) | pink tint | deep crimson |
 | `destructive` | Delete, remove, irreversible actions | red | red |
 
-Keep cranberry (`festive`) and `destructive` visually distinct. Cranberry is a celebration color, not a warning color.
+Keep cranberry (`festive`, hue 12, crimson) and `destructive` (hue 30, orange-red) visually distinct. Cranberry is a celebration color, not a warning color. Every text/background pair in the theme passes WCAG AA (4.5:1) in both modes.
 
 ### `src/styles/globals.css`
 
@@ -63,66 +63,65 @@ Keep cranberry (`festive`) and `destructive` visually distinct. Cranberry is a c
 :root {
   --radius: 0.75rem;
 
-  --background: oklch(0.985 0.012 85);           /* warm cream */
-  --foreground: oklch(0.22 0.03 155);            /* near-black pine */
-  --card: oklch(0.995 0.006 85);
-  --card-foreground: oklch(0.22 0.03 155);
-  --popover: oklch(0.995 0.006 85);
-  --popover-foreground: oklch(0.22 0.03 155);
+  --background: oklch(0.985 0.025 92);
+  --foreground: oklch(0.2 0.05 158);
+  --card: oklch(0.998 0.012 92);
+  --card-foreground: oklch(0.2 0.05 158);
+  --popover: oklch(0.998 0.012 92);
+  --popover-foreground: oklch(0.2 0.05 158);
 
-  --primary: oklch(0.42 0.11 155);               /* evergreen */
-  --primary-foreground: oklch(0.985 0.012 85);
-  --secondary: oklch(0.94 0.03 150);             /* pale pine */
-  --secondary-foreground: oklch(0.3 0.07 155);
-  --muted: oklch(0.95 0.015 85);
-  --muted-foreground: oklch(0.5 0.03 155);
-  --accent: oklch(0.94 0.035 20);                /* soft cranberry tint */
-  --accent-foreground: oklch(0.4 0.15 20);
-  --destructive: oklch(0.55 0.22 27);
+  --primary: oklch(0.5 0.17 153);
+  --primary-foreground: oklch(0.99 0.015 92);
+  --secondary: oklch(0.92 0.09 150);
+  --secondary-foreground: oklch(0.3 0.1 153);
+  --muted: oklch(0.955 0.035 92);
+  --muted-foreground: oklch(0.48 0.06 155);
+  --accent: oklch(0.93 0.07 12);
+  --accent-foreground: oklch(0.42 0.2 12);
+  --destructive: oklch(0.57 0.23 30);
 
-  --border: oklch(0.89 0.02 85);
-  --input: oklch(0.89 0.02 85);
-  --ring: oklch(0.55 0.12 155);
+  --border: oklch(0.87 0.05 92);
+  --input: oklch(0.87 0.05 92);
+  --ring: oklch(0.6 0.19 153);
 
-  /* custom holiday tokens */
-  --festive: oklch(0.52 0.19 20);                /* cranberry */
-  --festive-foreground: oklch(0.985 0.012 85);
-  --gold: oklch(0.8 0.15 85);
-  --gold-foreground: oklch(0.3 0.06 70);
+  --festive: oklch(0.55 0.24 12);
+  --festive-foreground: oklch(0.99 0.015 92);
+  --gold: oklch(0.86 0.18 90);
+  --gold-foreground: oklch(0.28 0.07 70);
 
-  --chart-1: oklch(0.42 0.11 155);
-  --chart-2: oklch(0.52 0.19 20);
-  --chart-3: oklch(0.8 0.15 85);
-  --chart-4: oklch(0.6 0.08 200);
-  --chart-5: oklch(0.55 0.05 60);
+  --chart-1: oklch(0.5 0.17 153);
+  --chart-2: oklch(0.55 0.24 12);
+  --chart-3: oklch(0.86 0.18 90);
+  --chart-4: oklch(0.62 0.17 235);
+  --chart-5: oklch(0.6 0.2 305);
 }
 
 .dark {
-  --background: oklch(0.18 0.025 160);           /* pine night */
-  --foreground: oklch(0.95 0.015 85);
-  --card: oklch(0.22 0.03 160);
-  --card-foreground: oklch(0.95 0.015 85);
-  --popover: oklch(0.22 0.03 160);
-  --popover-foreground: oklch(0.95 0.015 85);
+  --background: oklch(0.17 0.05 165);
+  --foreground: oklch(0.96 0.025 92);
+  --card: oklch(0.22 0.06 165);
+  --card-foreground: oklch(0.96 0.025 92);
+  --popover: oklch(0.22 0.06 165);
+  --popover-foreground: oklch(0.96 0.025 92);
 
-  --primary: oklch(0.7 0.13 155);
-  --primary-foreground: oklch(0.18 0.025 160);
-  --secondary: oklch(0.28 0.035 160);
-  --secondary-foreground: oklch(0.92 0.02 150);
-  --muted: oklch(0.26 0.025 160);
-  --muted-foreground: oklch(0.72 0.03 150);
-  --accent: oklch(0.3 0.06 20);
-  --accent-foreground: oklch(0.88 0.06 20);
-  --destructive: oklch(0.65 0.2 25);
+  --primary: oklch(0.76 0.2 150);
+  --primary-foreground: oklch(0.17 0.05 165);
+  --secondary: oklch(0.3 0.09 160);
+  --secondary-foreground: oklch(0.93 0.06 150);
+  --muted: oklch(0.27 0.055 165);
+  --muted-foreground: oklch(0.74 0.07 155);
+  --accent: oklch(0.34 0.12 12);
+  --accent-foreground: oklch(0.9 0.08 12);
+  --destructive: oklch(0.68 0.21 28);
 
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.6 0.12 155);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 17%);
+  --ring: oklch(0.7 0.19 150);
 
-  --festive: oklch(0.65 0.19 20);
-  --festive-foreground: oklch(0.18 0.025 160);
-  --gold: oklch(0.83 0.15 85);
-  --gold-foreground: oklch(0.25 0.05 70);
+  --festive: oklch(0.68 0.23 12);
+  --festive-foreground: oklch(0.17 0.05 165);
+  --gold: oklch(0.87 0.18 92);
+  --gold-foreground: oklch(0.25 0.06 70);
 }
 
 @theme inline {
@@ -209,6 +208,29 @@ Media types each get a lucide icon, used on cards, badges and image fallbacks:
 | game | `Gamepad2` |
 | book | `BookOpen` |
 | other | `Sparkles` |
+
+---
+
+## 2b. Festive layer
+
+A set of seasonal decorations that sit on top of the normal UI and can be switched off without touching any page.
+
+| Piece | Where | Notes |
+|---|---|---|
+| String of lights | Hangs from the header (`FestiveLights`) | Pure CSS, twinkles, 4 colors |
+| Snowfall | Fixed overlay (`Snowfall`) | 32 CSS flakes, no JS, hidden for reduced-motion |
+| Wrapping-paper pattern + candy-cane stripe | Footer, hero | Low-opacity diagonal stripes |
+| Gift-tag event cards | Landing page grid (`GiftTag`, `EventCard`) | Clipped top corners, punched hole with twine loop, dashed stitched border, "From: host" line in the tag font. Tilts on hover. |
+| Unwrap moment | "Your Draw" tab (`UnwrapGift`) | The assigned rec starts inside a wrapped box. Clicking lifts the lid with confetti. Remembered per recommendation in `localStorage`, and skipped once a review exists or for reduced-motion users. Presentational only. |
+| Confetti | Unwrap, and when your recommender is revealed after your first review | `Confetti`, seeded and pure |
+| Hero | Landing page | Left-aligned headline, fanned stack of wrapped "mystery" gifts, ribbon-connected steps |
+| Tag font | *Mountains of Christmas* (`font-tag`) | Only for small labels: "From:", "Tap to unwrap", the hero eyebrow |
+
+**The switch**
+- **Site-wide:** `NEXT_PUBLIC_FESTIVE=off` turns every decoration off and hides the toggle. Default is `on`.
+- **Per visitor:** a snowflake button in the header toggles `html[data-festive]` and remembers the choice in `localStorage`. A tiny inline script applies it before paint, so there's no flash.
+- All decoration CSS is gated by the `festive:` Tailwind variant (`html[data-festive="on"]`), so the switch is one attribute.
+- Statuses, tab names and all state wording are unchanged.
 
 ---
 

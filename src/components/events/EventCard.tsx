@@ -2,18 +2,13 @@ import { CrownIcon } from "lucide-react";
 import Link from "next/link";
 
 import { EventStatusBadge } from "~/components/events/EventStatusBadge";
+import { GiftTag } from "~/components/events/GiftTag";
 import { StarRating } from "~/components/reviews/StarRating";
 import { Badge } from "~/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "~/components/ui/card";
 import { UserAvatar } from "~/components/users/UserAvatar";
 import { type listMyEvents } from "~/server/events/queries";
 import { formatShortDate } from "~/utils/dateUtils";
+import { getDisplayName } from "~/utils/userUtils";
 
 type MyEvent = Awaited<ReturnType<typeof listMyEvents>>[number];
 
@@ -55,12 +50,19 @@ export const EventCard = ({ event }: { event: MyEvent }) => {
   const extraMembers = event.memberCount - event.avatarMembers.length;
 
   return (
-    <Link href={`/events/${event.id}`} className="group block h-full">
-      <Card className="h-full transition-shadow group-hover:ring-2 group-hover:ring-ring/40">
-        <CardHeader className="space-y-2">
-          <CardTitle className="font-display text-xl leading-snug">
+    <Link
+      href={`/events/${event.id}`}
+      className="group mt-6 block h-full rounded-xl focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+    >
+      <GiftTag className="h-full">
+        <div className="flex flex-1 flex-col gap-3">
+          <p className="font-tag text-lg leading-none text-muted-foreground">
+            From: {event.isHost ? "you" : getDisplayName(event.host)}
+          </p>
+
+          <h3 className="font-display text-xl leading-snug font-semibold">
             {event.title}
-          </CardTitle>
+          </h3>
 
           <div className="flex flex-wrap gap-1.5">
             <EventStatusBadge
@@ -75,14 +77,12 @@ export const EventCard = ({ event }: { event: MyEvent }) => {
               </Badge>
             )}
           </div>
-        </CardHeader>
 
-        <CardContent className="text-sm">
-          <EventHint event={event} />
-        </CardContent>
+          <div className="text-sm">
+            <EventHint event={event} />
+          </div>
 
-        <CardFooter className="mt-auto">
-          <div className="flex items-center -space-x-2">
+          <div className="mt-auto flex items-center -space-x-2 pt-1">
             {event.avatarMembers.map((member) => (
               <UserAvatar
                 key={member.id}
@@ -97,8 +97,8 @@ export const EventCard = ({ event }: { event: MyEvent }) => {
               </span>
             )}
           </div>
-        </CardFooter>
-      </Card>
+        </div>
+      </GiftTag>
     </Link>
   );
 };

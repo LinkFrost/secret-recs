@@ -57,10 +57,10 @@ export default async function HomePage() {
                 <GiftIcon />
               </EmptyMedia>
 
-              <EmptyTitle>No events yet</EmptyTitle>
+              <EmptyTitle>The tree is bare</EmptyTitle>
 
               <EmptyDescription>
-                Got an invite link? Open it to join.
+                Create an event, or open an invite link to join one.
               </EmptyDescription>
             </EmptyHeader>
 
@@ -71,7 +71,7 @@ export default async function HomePage() {
             </EmptyContent>
           </Empty>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
             {events.map((event) => (
               <EventCard key={event.id} event={event} />
             ))}

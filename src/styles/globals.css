@@ -4,75 +4,77 @@
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant festive (:where(html[data-festive="on"]) &);
 
 :root {
   --radius: 0.75rem;
 
-  --background: oklch(0.985 0.012 85);
-  --foreground: oklch(0.22 0.03 155);
-  --card: oklch(0.995 0.006 85);
-  --card-foreground: oklch(0.22 0.03 155);
-  --popover: oklch(0.995 0.006 85);
-  --popover-foreground: oklch(0.22 0.03 155);
+  --background: oklch(0.985 0.025 92);
+  --foreground: oklch(0.2 0.05 158);
+  --card: oklch(0.998 0.012 92);
+  --card-foreground: oklch(0.2 0.05 158);
+  --popover: oklch(0.998 0.012 92);
+  --popover-foreground: oklch(0.2 0.05 158);
 
-  --primary: oklch(0.42 0.11 155);
-  --primary-foreground: oklch(0.985 0.012 85);
-  --secondary: oklch(0.94 0.03 150);
-  --secondary-foreground: oklch(0.3 0.07 155);
-  --muted: oklch(0.95 0.015 85);
-  --muted-foreground: oklch(0.5 0.03 155);
-  --accent: oklch(0.94 0.035 20);
-  --accent-foreground: oklch(0.4 0.15 20);
-  --destructive: oklch(0.55 0.22 27);
+  --primary: oklch(0.5 0.17 153);
+  --primary-foreground: oklch(0.99 0.015 92);
+  --secondary: oklch(0.92 0.09 150);
+  --secondary-foreground: oklch(0.3 0.1 153);
+  --muted: oklch(0.955 0.035 92);
+  --muted-foreground: oklch(0.48 0.06 155);
+  --accent: oklch(0.93 0.07 12);
+  --accent-foreground: oklch(0.42 0.2 12);
+  --destructive: oklch(0.57 0.23 30);
 
-  --border: oklch(0.89 0.02 85);
-  --input: oklch(0.89 0.02 85);
-  --ring: oklch(0.55 0.12 155);
+  --border: oklch(0.87 0.05 92);
+  --input: oklch(0.87 0.05 92);
+  --ring: oklch(0.6 0.19 153);
 
-  --festive: oklch(0.52 0.19 20);
-  --festive-foreground: oklch(0.985 0.012 85);
-  --gold: oklch(0.8 0.15 85);
-  --gold-foreground: oklch(0.3 0.06 70);
+  --festive: oklch(0.55 0.24 12);
+  --festive-foreground: oklch(0.99 0.015 92);
+  --gold: oklch(0.86 0.18 90);
+  --gold-foreground: oklch(0.28 0.07 70);
 
-  --chart-1: oklch(0.42 0.11 155);
-  --chart-2: oklch(0.52 0.19 20);
-  --chart-3: oklch(0.8 0.15 85);
-  --chart-4: oklch(0.6 0.08 200);
-  --chart-5: oklch(0.55 0.05 60);
+  --chart-1: oklch(0.5 0.17 153);
+  --chart-2: oklch(0.55 0.24 12);
+  --chart-3: oklch(0.86 0.18 90);
+  --chart-4: oklch(0.62 0.17 235);
+  --chart-5: oklch(0.6 0.2 305);
 }
 
 .dark {
-  --background: oklch(0.18 0.025 160);
-  --foreground: oklch(0.95 0.015 85);
-  --card: oklch(0.22 0.03 160);
-  --card-foreground: oklch(0.95 0.015 85);
-  --popover: oklch(0.22 0.03 160);
-  --popover-foreground: oklch(0.95 0.015 85);
+  --background: oklch(0.17 0.05 165);
+  --foreground: oklch(0.96 0.025 92);
+  --card: oklch(0.22 0.06 165);
+  --card-foreground: oklch(0.96 0.025 92);
+  --popover: oklch(0.22 0.06 165);
+  --popover-foreground: oklch(0.96 0.025 92);
 
-  --primary: oklch(0.7 0.13 155);
-  --primary-foreground: oklch(0.18 0.025 160);
-  --secondary: oklch(0.28 0.035 160);
-  --secondary-foreground: oklch(0.92 0.02 150);
-  --muted: oklch(0.26 0.025 160);
-  --muted-foreground: oklch(0.72 0.03 150);
-  --accent: oklch(0.3 0.06 20);
-  --accent-foreground: oklch(0.88 0.06 20);
-  --destructive: oklch(0.65 0.2 25);
+  --primary: oklch(0.76 0.2 150);
+  --primary-foreground: oklch(0.17 0.05 165);
+  --secondary: oklch(0.3 0.09 160);
+  --secondary-foreground: oklch(0.93 0.06 150);
+  --muted: oklch(0.27 0.055 165);
+  --muted-foreground: oklch(0.74 0.07 155);
+  --accent: oklch(0.34 0.12 12);
+  --accent-foreground: oklch(0.9 0.08 12);
+  --destructive: oklch(0.68 0.21 28);
 
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.6 0.12 155);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 17%);
+  --ring: oklch(0.7 0.19 150);
 
-  --festive: oklch(0.65 0.19 20);
-  --festive-foreground: oklch(0.18 0.025 160);
-  --gold: oklch(0.83 0.15 85);
-  --gold-foreground: oklch(0.25 0.05 70);
+  --festive: oklch(0.68 0.23 12);
+  --festive-foreground: oklch(0.17 0.05 165);
+  --gold: oklch(0.87 0.18 92);
+  --gold-foreground: oklch(0.25 0.06 70);
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-fraunces);
+  --font-tag: var(--font-mountains);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -134,4 +136,170 @@
 
 @utility page-container {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility wrap-pattern {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--festive) 7%, transparent) 0 14px,
+    transparent 14px 28px
+  );
+}
+
+@utility candy-stripe {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--festive) 0 12px,
+    var(--background) 12px 24px
+  );
+}
+
+/* Gift tag: a card with clipped top corners. */
+.gift-tag-clip {
+  --tag-cut: 20px;
+  clip-path: polygon(
+    0 var(--tag-cut),
+    var(--tag-cut) 0,
+    calc(100% - var(--tag-cut)) 0,
+    100% var(--tag-cut),
+    100% 100%,
+    0 100%
+  );
+}
+
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, -5vh, 0);
+  }
+  to {
+    transform: translate3d(var(--drift), 105vh, 0);
+  }
+}
+
+@keyframes confetti-fall {
+  from {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(var(--spin));
+  }
+}
+
+@keyframes lid-lift {
+  to {
+    transform: translateY(-4rem) rotate(-14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes box-fade {
+  to {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 9999px;
+  background: white;
+  box-shadow: 0 0 3px oklch(0.55 0.08 235 / 55%);
+  opacity: 0.85;
+  animation: snow-fall var(--d) linear var(--delay) infinite;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--w);
+  height: var(--h);
+  background: var(--c);
+  border-radius: 2px;
+  animation: confetti-fall var(--d) ease-in var(--delay) forwards;
+}
+
+.light-bulb {
+  position: relative;
+  flex: none;
+  width: 0.625rem;
+  height: 0.8rem;
+  margin-inline: 0.6rem;
+  border-radius: 50% 50% 55% 55%;
+  background: currentColor;
+  box-shadow: 0 0 8px 1px currentColor;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.light-bulb::before {
+  content: "";
+  position: absolute;
+  top: -0.3rem;
+  left: 50%;
+  width: 2px;
+  height: 0.3rem;
+  translate: -50% 0;
+  background: var(--foreground);
+  opacity: 0.4;
+}
+
+.light-bulb:nth-child(4n + 1) {
+  color: var(--festive);
+}
+
+.light-bulb:nth-child(4n + 2) {
+  color: var(--gold);
+  animation-delay: -0.6s;
+}
+
+.light-bulb:nth-child(4n + 3) {
+  color: var(--primary);
+  animation-delay: -1.2s;
+}
+
+.light-bulb:nth-child(4n) {
+  color: oklch(0.7 0.17 235);
+  animation-delay: -1.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light-bulb,
+  .snowflake {
+    animation: none;
+  }
 }

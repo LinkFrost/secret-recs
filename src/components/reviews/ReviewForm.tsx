@@ -8,6 +8,7 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
+import { Confetti } from "~/components/festive/Confetti";
 import { MarkdownEditor } from "~/components/markdown/MarkdownEditor";
 import { StarRatingInput } from "~/components/reviews/StarRatingInput";
 import { Button } from "~/components/ui/button";
@@ -74,6 +75,8 @@ export const ReviewForm = ({
 
   return (
     <>
+      <Confetti active={revealed !== null} />
+
       <form onSubmit={form.handleSubmit(handleSubmit)} noValidate>
         <FieldGroup>
           <Controller
@@ -144,7 +147,7 @@ export const ReviewForm = ({
           <DialogHeader className="items-center">
             <PartyPopperIcon className="size-10 text-gold" />
 
-            <DialogTitle className="font-display text-2xl">
+            <DialogTitle className="font-tag text-4xl">
               Your recommender was…
             </DialogTitle>
 

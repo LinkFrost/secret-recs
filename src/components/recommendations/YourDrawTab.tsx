@@ -1,5 +1,6 @@
 import { HourglassIcon } from "lucide-react";
 
+import { UnwrapGift } from "~/components/festive/UnwrapGift";
 import { DrawCard } from "~/components/recommendations/DrawCard";
 import {
   Empty,
@@ -54,5 +55,12 @@ export const YourDrawTab = async ({
     );
   }
 
-  return <DrawCard eventId={event.id} draw={draw} />;
+  return (
+    <UnwrapGift
+      storageKey={`unwrapped:${draw.recommendation.id}`}
+      defaultOpen={draw.review !== null}
+    >
+      <DrawCard eventId={event.id} draw={draw} />
+    </UnwrapGift>
+  );
 };

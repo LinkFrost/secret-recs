@@ -1,10 +1,13 @@
 import { GiftIcon, PlusIcon } from "lucide-react";
 import Link from "next/link";
 
+import { FestiveLights } from "~/components/festive/FestiveLights";
+import { FestiveToggle } from "~/components/festive/FestiveToggle";
 import { AccountMenu } from "~/components/layout/AccountMenu";
 import { ModeToggle } from "~/components/layout/ModeToggle";
 import { SignInTrigger } from "~/components/layout/SignInTrigger";
 import { Button } from "~/components/ui/button";
+import { env } from "~/env";
 import { getCurrentUser } from "~/server/auth/currentUser";
 
 export const Header = async () => {
@@ -41,6 +44,8 @@ export const Header = async () => {
             </>
           )}
 
+          {env.NEXT_PUBLIC_FESTIVE === "on" && <FestiveToggle />}
+
           <ModeToggle />
 
           {user ? (
@@ -50,6 +55,8 @@ export const Header = async () => {
           )}
         </div>
       </div>
+
+      {env.NEXT_PUBLIC_FESTIVE === "on" && <FestiveLights />}
     </header>
   );
 };
